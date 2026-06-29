@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galería de imágenes</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #000000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: sans-serif;
+    }
+
+    .galeria {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      padding: 24px;
+    }
+
+    .imagen-principal {
+      width: 600px;
+      height: 380px;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .imagen-principal img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.25s ease;
+    }
+
+    .miniaturas {
+      display: flex;
+      gap: 10px;
+    }
+
+    .miniaturas img {
+      width: 160px;
+      height: 105px;
+      object-fit: cover;
+      border-radius: 6px;
+      cursor: pointer;
+      border: 3px solid transparent;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+    }
+
+    .miniaturas img:hover {
+      transform: scale(1.05);
+      border-color: white;
+      box-shadow: 0 0 10px 3px rgba(255, 255, 255, 0.8),
+                  0 0 20px 6px rgba(255, 255, 255, 0.4);
+    }
+
+    .miniaturas img.activa {
+      border-color: white;
+      box-shadow: 0 0 10px 3px rgba(255, 255, 255, 0.8),
+                  0 0 20px 6px rgba(255, 255, 255, 0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="galeria">
+    <div class="imagen-principal">
+      <img id="main-img"
+        src="https://images.pexels.com/photos/13263611/pexels-photo-13263611.jpeg"
+        alt="Imagen principal"
+      />
+    </div>
+
+    <div class="miniaturas">
+      <img
+        src="https://images.pexels.com/photos/13263611/pexels-photo-13263611.jpeg"
+        alt="Miniatura 1"
+        class="activa"
+        data-src="https://images.pexels.com/photos/13263611/pexels-photo-13263611.jpeg"
+      />
+      <img
+        src="https://images.pexels.com/photos/14757444/pexels-photo-14757444.jpeg"
+        alt="Miniatura 2"
+        data-src="https://images.pexels.com/photos/14757444/pexels-photo-14757444.jpeg"
+      />
+      <img
+        src="https://images.pexels.com/photos/28749618/pexels-photo-28749618.jpeg"
+        alt="Miniatura 3"
+        data-src="https://images.pexels.com/photos/28749618/pexels-photo-28749618.jpeg"
+      />
+    </div>
+  </div>
+
+  <script>
+    const mainImg = document.getElementById('main-img');
+    const thumbs = document.querySelectorAll('.miniaturas img');
+
+    thumbs.forEach(thumb => {
+      thumb.addEventListener('click', () => {
+        mainImg.style.opacity = '0';
+        setTimeout(() => {
+          mainImg.src = thumb.dataset.src;
+          mainImg.style.opacity = '1';
+        }, 200);
+
+        thumbs.forEach(t => t.classList.remove('activa'));
+        thumb.classList.add('activa');
+      });
+    });
+  </script>
+
+</body>
+</html>
